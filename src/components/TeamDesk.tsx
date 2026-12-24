@@ -111,7 +111,7 @@ export function TeamDesk({ price }: { price: number }) {
             <h2 className="!text-xl text-white">{rows.length ? live ? `${risky} of ${rows.length} need care` : `${risky} of ${rows.length} flagged by the rules` : "Results show here as you paste"}</h2>
             {rows.length > 0 && <span className="shrink-0 text-sm text-ink-soft">{live ? "Read by Claude" : "Rule check"}</span>}
           </div>
-          {rows.length > 0 && !live && <p className="mt-2 text-sm text-ink-soft">Not flagged doesn&apos;t mean safe. Rules miss scams with no usual words or links, like a changed bank account.</p>}
+          {rows.length > 0 && !live && <p className="mt-2 text-sm text-ink-soft">Not flagged doesn&apos;t mean safe. Rules miss scams that use no usual words or links.</p>}
           <ol className={`mt-3 divide-y divide-white/10 border-y hairline ${busy === "report" ? "reading" : ""}`}>
             {rows.map((r) => (
               <li key={r.n} className="grid grid-cols-[1.6rem_minmax(0,1fr)_auto] gap-x-3 py-3.5">

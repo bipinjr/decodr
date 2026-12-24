@@ -69,6 +69,18 @@ const RULES: Rule[] = [
     re: /\b(kyc|re-?kyc|pan (card )?(update|link)|aadhaa?r (update|link|verify)|update your (details|pan|kyc))\b/gi,
   },
   {
+    id: "new-account",
+    label: "Payment moved to a new account",
+    weight: 28,
+    re: /\b((bank )?account (number |details )?(has |have |is |are )?(been )?(changed|updated)(?=[^\n]{0,160}\b(pay|payment|transfer|send)\b)|(pay|payment|transfer|send)\b[^\n]{0,60}\bnew (bank )?account)\b/gi,
+  },
+  {
+    id: "sent-by-mistake",
+    label: "Fake \"sent by mistake\" refund",
+    weight: 22,
+    re: /\b(by mistake|galti se)\b(?=[^\n]{0,200}\b(return|refund|send (it )?back|approve|wapas)\b)/gi,
+  },
+  {
     id: "power-cut",
     label: "Fake electricity cut threat",
     weight: 20,

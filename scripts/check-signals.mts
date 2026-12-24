@@ -20,3 +20,13 @@ assert.ok(!callback("Not you? Call 18002586161 -SBI"), "toll-free number read as
 assert.ok(callback("call 9876543210 now"), "mobile callback missed");
 
 console.log("signals: all checks passed;", hits.length, "highlights on KYC sample");
+
+// Scripts that used to slip past the rules when no AI could read them (December 2026), and the genuine messages next to them.
+const score = (t: string) => ruleScore(detectSignals(t));
+assert.ok(score("This is Inspector Rajesh from Mumbai Cyber Crime. An arrest warrant is issued. Stay on the video call and do not tell your family. Transfer the amount to the RBI account now.") >= 65, "digital arrest is a scam on rules alone");
+assert.ok(score("Dear vendor, our bank account has changed. Send this month's payment to the new account today itself.") >= 35, "changed bank account needs a warning");
+assert.ok(score("I have paid Rs 12,000 by mistake to your UPI. Please approve the request I sent and return it urgently.") >= 35, "fake refund needs a warning");
+assert.ok(score("Your electricity will be cut tonight at 9:30 PM as last month's bill is not updated. Call the officer immediately.") >= 35, "power-cut threat needs a warning");
+assert.ok(score("Power will be cut in Rajajinagar from 10 AM to 4 PM on Sunday for maintenance. -BESCOM") < 35, "a planned power cut is not a scam");
+assert.ok(score("Your account details have been updated. If this wasn't you, call the number on your card. -Axis Bank") < 35, "a genuine update alert stays low");
+console.log("new rules: all passed");
