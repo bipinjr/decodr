@@ -67,7 +67,7 @@ export default function AccuracyPage() {
             ))}
           </div>
           <p className="mt-4 font-mono text-xs text-ink-soft">
-            Run on {new Date(s.ranAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })} IST, with {models}. That was before Claude joined, and a different model can score differently. Rerun it yourself: node scripts/eval.mjs
+            Run on {new Date(s.ranAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })} IST, with {models}. Claude hasn&apos;t been run on this set yet, and a different model can score differently. Rerun it yourself: node scripts/eval.mjs
           </p>
           <Table rows={rows.filter((r) => r.label === "scam")} title="Scam messages" sub="DECODR should warn on every one of these." />
           <Table rows={rows.filter((r) => r.label === "safe")} title="Genuine messages" sub="DECODR should call these likely safe." />

@@ -21,7 +21,7 @@ assert.ok(callback("call 9876543210 now"), "mobile callback missed");
 
 console.log("signals: all checks passed;", hits.length, "highlights on KYC sample");
 
-// Scripts that used to slip past the rules when no AI could read them (December 2026), and the genuine messages next to them.
+// Scripts that used to slip past the rules when no AI could read them, and the genuine messages next to them.
 const score = (t: string) => ruleScore(detectSignals(t));
 assert.ok(score("This is Inspector Rajesh from Mumbai Cyber Crime. An arrest warrant is issued. Stay on the video call and do not tell your family. Transfer the amount to the RBI account now.") >= 65, "digital arrest is a scam on rules alone");
 assert.ok(score("Dear vendor, our bank account has changed. Send this month's payment to the new account today itself.") >= 35, "changed bank account needs a warning");
