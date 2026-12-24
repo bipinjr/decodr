@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
-// Every way to get DECODR: the extension for desktop browsers and Firefox on Android, and the installable phone app.
+// Ways to get DECODR: the extension for desktop browsers and Firefox on Android, and the installable web app.
 export function GetApp() {
   const [evt, setEvt] = useState<InstallEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -24,15 +24,6 @@ export function GetApp() {
         <p className="font-semibold">On a laptop: Chrome, Edge or Brave</p>
         <p className="mt-1 text-sm text-ink-soft">Download, unzip, then open <code className="font-mono text-ink">chrome://extensions</code>, switch on Developer mode, click Load unpacked and pick the folder.</p>
         <a href="/downloads/scamdecoder-chrome.zip" download className="btn-primary mt-4 inline-flex rounded-xl px-5 py-3">Download the extension</a>
-      </div>
-
-      <div className="rounded-2xl border hairline bg-white/[0.02] p-5">
-        <p className="font-semibold">On an Android phone: the DECODR app</p>
-        <p className="mt-1 text-sm text-ink-soft">
-          Checks every incoming SMS on the phone and warns you about scams before you reply. Download it on your phone, open the file,
-          allow installing from this source, then allow SMS and notifications when the app asks.
-        </p>
-        <a href="/downloads/decodr.apk" download className="btn-primary mt-4 inline-flex rounded-xl px-5 py-3">Download the Android app (APK)</a>
       </div>
 
       <div className="rounded-2xl border hairline bg-white/[0.02] p-5">
