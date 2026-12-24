@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "DECODR",
+  "version": "0.4.0",
+  "description": "Stops you before you open scam, phishing or malware links, and explains why.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DECODR is protecting you",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "known-phishing", "enabled": true, "path": "rules/known-phishing.json" }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "webNavigation",
+    "declarativeNetRequest",
+    "alarms",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "warning.html",
+        "rules/meta.json"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
