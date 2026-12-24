@@ -9,6 +9,7 @@ const MAX_BYTES = 4 * 1024 * 1024; // Vercel functions accept at most 4.5 MB req
 export async function POST(req: Request) {
   const slow = limited(req);
   if (slow) return slow;
+  if (!process.env.GROQ_API_KEY) return Response.json({ error: "Voice notes aren't set up on this site yet. Type what the caller said into the Message tab instead." }, { status: 503 });
   let file: File | null = null;
   try {
     const form = await req.formData();
