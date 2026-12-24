@@ -22,10 +22,13 @@ function markUp(text: string, quotes: string[]) {
   const lower = text.toLowerCase();
   const ranges: [number, number, number][] = [];
   quotes.forEach((q, i) => {
-    const needle = clean(q).toLowerCase();
-    if (needle.length < 3) return;
-    const at = lower.indexOf(needle);
-    if (at >= 0) ranges.push([at, at + needle.length, i]);
+    // Rule evidence can be a list ("Cyber Crime", "Customs"): underline each phrase.
+    for (const part of q.split(/["”]\s*,\s*["“]/)) {
+      const needle = clean(part).toLowerCase();
+      if (needle.length < 3) continue;
+      const at = lower.indexOf(needle);
+      if (at >= 0) ranges.push([at, at + needle.length, i]);
+    }
   });
   ranges.sort((a, b) => a[0] - b[0]);
   const out: { s: string; n?: number }[] = [];

@@ -76,11 +76,15 @@ function fallbackSummary(signals: Signal[], rs: number): string {
   return rs >= 35 ? `${found} The AI didn't read this one.` : `${found} The AI didn't read this one, so check with the sender before you act.`;
 }
 
+// Name the scam when one rule settles it; otherwise stay general.
+const KINDS: [string, string][] = [["digital-arrest", "Digital arrest"], ["kyc", "Fake KYC"], ["power-cut", "Fake electricity cut"], ["new-account", "Changed bank account"], ["sent-by-mistake", "Fake refund"], ["job", "Task job scam"], ["prize", "Fake prize"]];
+const kindOf = (signals: Signal[]) => KINDS.find(([id]) => signals.some((s) => s.id === id))?.[1];
+
 function fallback(signals: Signal[], rs: number): Analysis {
   return {
     verdict: verdictFor(rs),
     risk: rs,
-    scamType: rs >= 65 ? "Likely scam" : rs >= 35 ? "Suspicious message" : "No strong scam signals",
+    scamType: rs >= 65 ? kindOf(signals) ?? "Likely scam" : rs >= 35 ? kindOf(signals) ?? "Suspicious message" : "No strong scam signals",
     summary: fallbackSummary(signals, rs),
     whatTheyWant: "",
     tactics: signals.map((s) => ({ name: s.label, quote: s.evidence, explanation: "" })),
