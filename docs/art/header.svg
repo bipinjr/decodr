@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="DECODR reads a scam text, underlines the tricks and stamps it SCAM, 100 out of 100">
+  <style>
+    .t{font-family:ui-sans-serif,-apple-system,'Segoe UI',Inter,Roboto,Arial,sans-serif}
+    .m{font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}
+    .ln{opacity:0;animation:show 12s infinite}
+    .l1{animation-delay:.4s}.l2{animation-delay:.9s}.l3{animation-delay:1.4s}.l4{animation-delay:1.9s}
+    @keyframes show{0%{opacity:0;transform:translateY(8px)}3%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+    .u{stroke:#ff3b47;stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 12s infinite}
+    .u1{animation-delay:2.8s}.u2{animation-delay:3.2s}.u3{animation-delay:3.6s}.u4{animation-delay:4s}
+    @keyframes draw{0%{stroke-dashoffset:240}4%,66%{stroke-dashoffset:0;opacity:1}71%,100%{stroke-dashoffset:0;opacity:0}}
+    .n{opacity:0;animation:tag 12s infinite}
+    .n1{animation-delay:2.9s}.n2{animation-delay:3.3s}.n3{animation-delay:3.7s}.n4{animation-delay:4.1s}
+    @keyframes tag{0%{opacity:0;transform:translateX(-10px)}4%,66%{opacity:1;transform:none}71%,100%{opacity:0}}
+    .stamp{opacity:0;transform-box:fill-box;transform-origin:center;animation:stamp 12s infinite;animation-delay:5s}
+    @keyframes stamp{0%{opacity:0;transform:rotate(-7deg) scale(1.7)}2.5%{opacity:1;transform:rotate(-7deg) scale(.96)}4%,57%{opacity:1;transform:rotate(-7deg) scale(1)}62%,100%{opacity:0;transform:rotate(-7deg) scale(1)}}
+    .run{stroke-dasharray:70 900;animation:run 7s linear infinite}
+    .run2{animation-duration:9s;animation-delay:-3s}
+    @keyframes run{from{stroke-dashoffset:970}to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.ln,.u,.n,.stamp,.run{animation:none;opacity:1;stroke-dashoffset:0}.stamp{transform:rotate(-7deg)}}
+  </style>
+  <defs>
+    <radialGradient id="g" cx=".82" cy=".1" r=".9"><stop offset="0" stop-color="#4a060c"/><stop offset=".55" stop-color="#140204"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <clipPath id="c"><rect width="1200" height="420" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="420" fill="url(#g)"/>
+    <g fill="none" stroke="#2a1416" stroke-width="1.5">
+      <path d="M0 70H210L262 122V250L212 300H0"/><path d="M1200 350H1010L960 400H560"/><path d="M0 385H330L372 343H520"/>
+    </g>
+    <g fill="none" stroke="#ff1f2d" stroke-width="2.5">
+      <path class="run" d="M0 70H210L262 122V250L212 300H0"/><path class="run run2" d="M1200 350H1010L960 400H560"/>
+    </g>
+    <text class="t" x="64" y="186" fill="#fff" font-size="92" font-weight="800" letter-spacing="3">DECODR</text>
+    <text class="t" x="68" y="236" fill="#d9d9dc" font-size="28" font-weight="600">See through the scam.</text>
+    <text class="t" x="68" y="274" fill="#a3a3aa" font-size="21">Paste a message. See the tricks. Know what to do.</text>
+    <text class="m" x="68" y="330" fill="#ff5a64" font-size="16" letter-spacing="1">BUILT FOR INDIA · 15 LANGUAGES · CLAUDE</text>
+
+    <rect x="640" y="46" width="500" height="328" rx="20" fill="#0d0d0f" stroke="#2c2c31"/>
+    <circle cx="676" cy="84" r="15" fill="#26262b"/><text class="t" x="671" y="90" fill="#a3a3aa" font-size="16">?</text>
+    <text class="t" x="702" y="81" fill="#fff" font-size="16" font-weight="600">+91 98XXX XXXXX</text>
+    <text class="t" x="702" y="99" fill="#8b8b93" font-size="13">Not in your contacts</text>
+    <path d="M640 116H1140" stroke="#232327"/>
+    <g class="t" fill="#f1f1f3" font-size="20">
+      <text class="ln l1" x="668" y="154">Dear SBI customer, your YONO account</text>
+      <text class="ln l2" x="668" y="190">will be BLOCKED today due to pending</text>
+      <text class="ln l3" x="668" y="226">KYC. Update PAN immediately:</text>
+      <text class="ln l4" x="668" y="262" fill="#ff8a91">http://sbi-kyc-update.xyz/verify</text>
+    </g>
+    <g fill="none"><path class="u u1" d="M732 197H834"/><path class="u u2" d="M668 233H712"/><path class="u u3" d="M832 233H940"/><path class="u u4" d="M668 270H940"/></g>
+    <g class="m" font-size="13" fill="#ffb347">
+      <text class="n n1" x="668" y="306">1 threat</text><text class="n n2" x="760" y="306">2 fake KYC</text><text class="n n3" x="870" y="306">3 urgency</text><text class="n n4" x="668" y="332">4 claims to be SBI, links elsewhere</text>
+    </g>
+    <g class="stamp"><rect x="958" y="282" width="164" height="72" rx="6" fill="#16070a" stroke="#ff3b47" stroke-width="4"/><text class="t" x="1040" y="320" text-anchor="middle" fill="#ff3b47" font-size="34" font-weight="800" letter-spacing="4">SCAM</text><text class="m" x="1040" y="343" text-anchor="middle" fill="#ff8a91" font-size="14">100 / 100</text></g>
+  </g>
+</svg>
