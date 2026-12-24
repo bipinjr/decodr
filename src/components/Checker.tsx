@@ -252,7 +252,7 @@ QR code in this image contains: ${found}` : extracted;
                 ) : mode === "image" && !text.trim() ? (
                   <div className="bubble w-fit max-w-[90%] bg-chat px-4 py-3 text-ink" style={{ "--bubble-bg": "var(--color-chat)" } as CSSProperties}>
                     <p className="font-semibold text-white">Got it as a screenshot?</p>
-                    <p className="mt-1 text-sm text-ink-soft">Upload it below. The text is read on your phone and never stored.</p>
+                    <p className="mt-1 text-sm text-ink-soft">Upload it below. The text is read on your phone, and the picture never leaves it.</p>
                   </div>
                 ) : (
                   <div className={`bubble w-fit max-w-[92%] bg-chat px-4 py-3 text-ink ${text.trim() ? "" : "opacity-80"}`} style={{ "--bubble-bg": "var(--color-chat)" } as CSSProperties}>

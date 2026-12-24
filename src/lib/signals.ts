@@ -202,11 +202,12 @@ export function detectSignals(text: string): Signal[] {
     if (!new RegExp(`\\b${brand}\\b`, "i").test(lower)) continue;
     const bad = hosts.filter((h) => !official.some((d) => endsWithDomain(h, d)));
     if (bad.length && hosts.length) {
+      const throwaway = bad.some((h) => RISKY_TLDS.includes(h.split(".").pop()!) || SHORTENERS.some((s) => endsWithDomain(h, s)));
       out.push({
-        id: `spoof-${brand.replace(/\s/g, "-")}`,
+        id: `spoof-${brand.replace(/\s/g, "")}`, // "india post" and "indiapost" are one brand: count it once
         label: `Claims to be ${brand.toUpperCase()} but links elsewhere`,
         evidence: bad.slice(0, 2).join(", "),
-        weight: 22,
+        weight: throwaway ? 42 : 22, // a bank or courier on a throwaway or hidden link is close to certain
       });
     }
   }
